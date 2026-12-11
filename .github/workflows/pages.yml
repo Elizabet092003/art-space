@@ -31,7 +31,7 @@ jobs:
         working-directory: client
         env:
           VITE_API_URL: ${{ vars.API_URL }}
-          VITE_BASE: /artspace-coursework/
+          VITE_BASE: /art-space/
         run: npm run build
       - name: SPA fallback
         working-directory: client
