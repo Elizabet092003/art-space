@@ -1,9 +1,6 @@
 import serverless from 'serverless-http';
+import { createApp } from '../../src/app.js';
 
-// Netlify DB отдаёт строку подключения в NETLIFY_DATABASE_URL
-process.env.DATABASE_URL = process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL;
-
-const { createApp } = await import('../../src/app.js');
 const app = createApp();
 const serverlessHandler = serverless(app);
 
@@ -15,7 +12,6 @@ function normalize(event) {
     e.path = e.path
       .replace('/.netlify/functions/api', '')
       .replace('/.netlify/functions/api/', '/') || '/';
-    // после срезки префикса функции путь должен снова начинаться с /api
     if (!e.path.startsWith('/api')) e.path = '/api' + (e.path.startsWith('/') ? e.path : '/' + e.path);
     if (e.path === '/api') e.path = '/api/health';
   }
@@ -41,6 +37,6 @@ function normalize(event) {
 }
 
 export const handler = async (event, context) => {
-  context.callbackWaitsForEmptyEventLoop = false;
+  context.callbacksWaitsForEmptyEventLoop = false;
   return serverlessHandler(normalize(event), context);
 };
