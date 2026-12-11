@@ -1,0 +1,106 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ExhibitionType {
+  TEMPORARY
+  PERMANENT
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum TicketStatus {
+  ACTIVE
+  CANCELLED
+  ARCHIVED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  city         String?
+  birthDate    DateTime?
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  tickets      Ticket[]
+}
+
+model Museum {
+  id          String      @id @default(cuid())
+  title       String
+  city        String
+  address     String
+  image       String?
+  exhibitions Exhibition[]
+}
+
+model Exhibition {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  title       String
+  description String
+  museumId    String
+  museum      Museum         @relation(fields: [museumId], references: [id])
+  startDate   DateTime
+  endDate     DateTime
+  price       Int
+  hall        String?
+  type        ExhibitionType @default(TEMPORARY)
+  status      PublishStatus  @default(DRAFT)
+  image       String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  sessions    Session[]
+
+  @@index([museumId])
+  @@index([status])
+}
+
+model Session {
+  id           String     @id @default(cuid())
+  exhibitionId String
+  exhibition   Exhibition @relation(fields: [exhibitionId], references: [id], onDelete: Cascade)
+  startsAt     DateTime
+  hall         String
+  price        Int
+  seatsTotal   Int        @default(40)
+  seatsLeft    Int        @default(40)
+  tickets      Ticket[]
+
+  @@index([exhibitionId])
+}
+
+model Ticket {
+  id        String       @id @default(cuid())
+  code      String       @unique
+  userId    String?
+  user      User?        @relation(fields: [userId], references: [id])
+  sessionId String
+  session   Session      @relation(fields: [sessionId], references: [id])
+  email     String
+  quantity  Int
+  total     Int
+  status    TicketStatus @default(ACTIVE)
+  createdAt DateTime     @default(now())
+
+  @@index([userId])
+  @@index([email])
+}

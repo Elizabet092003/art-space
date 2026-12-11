@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ArtSpace — превью макетов</title>
+<style>
+@font-face{font-family:'Cormorant';src:url('fonts/Cormorant-400.ttf');font-weight:400;font-display:block}
+@font-face{font-family:'Cormorant';src:url('fonts/Cormorant-600.ttf');font-weight:600;font-display:block}
+@font-face{font-family:'Lora';src:url('fonts/Lora-400.ttf');font-weight:400;font-display:block}
+@font-face{font-family:'Lora';src:url('fonts/Lora-500.ttf');font-weight:500;font-display:block}
+@font-face{font-family:'Lora';src:url('fonts/Lora-400i.ttf');font-weight:400;font-style:italic;font-display:block}
+html,body{margin:0;padding:0;background:#0B0B0B;overflow:hidden}
+#root{position:relative}
+.page{position:absolute}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="mock.js"></script>
+<script src="../code.js"></script>
+<script>
+document.fonts.ready.then(function () {
+  var p = new URLSearchParams(location.search);
+  var name = p.get('frame');
+  var scale = parseFloat(p.get('scale') || '1');
+  var page = figma.currentPage;
+  var frame = null;
+  page.children.forEach(function (n) { if (n.name === name) frame = n; });
+  if (!frame) { document.body.setAttribute('data-error', 'frame not found: ' + name); return; }
+  page.children.forEach(function (n) { if (n !== frame) n.el.style.display = 'none'; });
+  var root = document.getElementById('root');
+  root.style.transform = 'translate(' + (-frame.data.x * scale) + 'px,' + (-frame.data.y * scale) + 'px) scale(' + scale + ')';
+  root.style.transformOrigin = '0 0';
+  var W = frame._w * scale, H = frame._h * scale;
+  document.body.style.width = W + 'px';
+  document.body.style.height = H + 'px';
+  document.documentElement.style.width = W + 'px';
+  document.documentElement.style.height = H + 'px';
+  document.body.setAttribute('data-ready', '1');
+});
+</script>
+</body>
+</html>

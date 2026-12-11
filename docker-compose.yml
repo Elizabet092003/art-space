@@ -1,0 +1,23 @@
+name: artspace
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: artspace-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: artspace
+      POSTGRES_PASSWORD: artspace
+      POSTGRES_DB: artspace
+    ports:
+      - "5544:5432"
+    volumes:
+      - artspace-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U artspace -d artspace"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  artspace-pgdata:
