@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Button, Field } from '../ui.jsx';
+import { asset, Button, Field } from '../ui.jsx';
 import { useAuth } from '../auth.jsx';
 
 export function Login() {
@@ -41,7 +41,7 @@ export function Login() {
   return (
     <section className="login">
       <div className="login__media" aria-hidden="true">
-        <img src="/img/hero.jpg" alt="" />
+        <img src={asset('/img/hero.jpg')} alt="" />
       </div>
       <div className="login__form">
         {location.state?.from && (
