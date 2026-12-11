@@ -1,8 +1,7 @@
 [build]
-  base = "backend"
-  publish = "public"
-  command = "npm ci && npx prisma generate"
-  functions = "netlify/functions"
+  command = "cd backend && npm ci && npx prisma generate"
+  publish = "backend/public"
+  functions = "backend/netlify/functions"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -10,7 +9,7 @@
 [functions]
   node_bundler = "esbuild"
   external_node_modules = ["@prisma/client"]
-  included_files = ["node_modules/.prisma/client/**", "node_modules/@prisma/client/**"]
+  included_files = ["backend/node_modules/.prisma/client/**", "backend/node_modules/@prisma/client/**"]
 
 [[redirects]]
   from = "/api/*"

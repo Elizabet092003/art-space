@@ -6,3 +6,6 @@ dist/
 .DS_Store
 *.log
 backend/prisma/*.db
+
+# Local Netlify folder
+.netlify
