@@ -12,7 +12,6 @@ https://www.figma.com/design/HAy5pAtJY8P25JuDbiTiEJ?node-id=65-938
 |---|---|
 | `client/` | React 18 + Vite: 9 экранов, React Router, Context API (auth + корзина/избранное) |
 | `backend/` | Node + Express, Prisma, PostgreSQL, JWT, валидация zod, единый формат ошибок |
-| `figma-plugin/` | плагин, который собирает макет в Figma из кода |
 | `API.md` | контракт API |
 | `docker-compose.yml` | PostgreSQL для локального запуска (порт 5544) |
 
